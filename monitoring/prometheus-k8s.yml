@@ -6,3 +6,18 @@ scrape_configs:
     static_configs:
       - targets:
           - "go-health.default.svc.cluster.local:80"
+
+  - job_name: "kube-state-metrics"
+    static_configs:
+      - targets:
+          - "kube-state-metrics.monitoring.svc.cluster.local:8080"
+
+  - job_name: "kubelet-cadvisor"
+    scheme: https
+    metrics_path: /metrics/cadvisor
+    static_configs:
+      - targets:
+          - "172.19.0.5:10250"
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_config:
+      insecure_skip_verify: true
